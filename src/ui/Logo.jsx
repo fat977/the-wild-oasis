@@ -3,6 +3,9 @@ import { useDarkMode } from '../context/DarkModeContext';
 
 const StyledLogo = styled.div`
   text-align: center;
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const Img = styled.img`

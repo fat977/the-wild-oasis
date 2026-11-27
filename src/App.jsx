@@ -17,6 +17,7 @@ import Booking from './pages/Booking';
 import Checkin from './pages/Checkin';
 import ProtectedRoutes from './ui/ProtectedRoutes';
 import { DarkModeProvider } from './context/DarkModeContext';
+import Navbar from './Navbar';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -81,6 +82,7 @@ function App() {
       </QueryClientProvider>
     </DarkModeProvider>
   );
+  /* return <Navbar /> */
 }
 
 export default App;

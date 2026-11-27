@@ -1,11 +1,29 @@
-import { NavLink } from 'react-router-dom';
-import styled from 'styled-components';
-import { HiOutlineCalendarDays, HiOutlineCog6Tooth, HiOutlineHome, HiOutlineHomeModern, HiOutlineUsers } from 'react-icons/hi2';
+import { NavLink } from "react-router-dom";
+import styled from "styled-components";
+import {
+  HiOutlineCalendarDays,
+  HiOutlineCog6Tooth,
+  HiOutlineHome,
+  HiOutlineHomeModern,
+  HiOutlineUsers,
+} from "react-icons/hi2";
 
 const NavList = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    background-color: var(--color-grey-0);
+    position: absolute;
+    top: 50px;
+    left: ${({ $isOpen }) => ($isOpen ? "0" : "-150%")}; // تحريك القائمة
+    width: 50%;
+    height: 91.7vh;
+    transition: all 0.3s ease-in-out;
+    padding: 2rem;
+  }
 `;
 
 const StyledNavLink = styled(NavLink)`
@@ -47,9 +65,9 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
-function MainNav() {
+function MainNav({ isOpen }) {
   return (
-    <NavList>
+    <NavList $isOpen={isOpen}>
       <li>
         <StyledNavLink to="dashboard">
           <HiOutlineHome /> <span>Home</span>

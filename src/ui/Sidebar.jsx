@@ -1,6 +1,8 @@
-import styled from 'styled-components';
-import Logo from './Logo';
-import MainNav from './MainNav';
+import { useState } from "react";
+
+import styled from "styled-components";
+import Logo from "./Logo";
+import MainNav from "./MainNav";
 
 const StyledSidebar = styled.aside`
   grid-row: 1 / -1;
@@ -11,12 +13,41 @@ const StyledSidebar = styled.aside`
   display: flex;
   flex-direction: column;
   gap: 3.2rem;
+  posiion: relative;
+  @media (max-width: 768px) {
+    width: 7rem;
+    flex-direction: column;
+  }
+`;
+const ToggleButton = styled.div`
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+
+  span {
+    height: 2px;
+    width: 25px;
+    background: white;
+  }
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
 `;
 function Sidebar() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <StyledSidebar>
       <Logo />
-      <MainNav />
+      {/* زر التبديل يظهر فقط في الشاشات الصغيرة */}
+      <ToggleButton onClick={() => setIsOpen(!isOpen)}>
+        <span />
+        <span />
+        <span />
+      </ToggleButton>
+      <MainNav isOpen={isOpen} />
       {/* <Uploader /> */}
     </StyledSidebar>
   );
